@@ -1,6 +1,7 @@
 mod data;
 mod tokenizer;
 mod bigram;
+mod model;
 
 fn main() -> std::io::Result<()> {
     {
@@ -33,6 +34,9 @@ fn main() -> std::io::Result<()> {
     let model = bigram::train(train, tok.chars.len());
     println!("Test loss: {:.3}", bigram::loss(&model, test));
     let out = bigram::generate(&model, tok.encode("T")[0], 300);
+    println!("{}", tok.decode(&out));
+
+    let out = model::train(train, test, tok.chars.len());
     println!("{}", tok.decode(&out));
 
     Ok(())
