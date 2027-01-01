@@ -1,0 +1,12 @@
+# build output
+/target
+
+# books (large, and some may not be yours to share)
+/data/
+
+# archives and editor files
+*.zip
+.vscode/
+.idea/
+*.swp
+.DS_Store
